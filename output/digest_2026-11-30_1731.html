@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keşif Fişi &middot; 30 Kasım 2026</title>
+<meta name="description" content="Haftalık keşif fişi: güvenilir kaynaklardan ilgili ama beklenmedik okumalar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* --- jetonlar: marka kitabi --- */
+  :root {
+    --paper: #eeefe7;
+    --paper-raised: #f8f8f2;
+    --ink: #1c1e16;
+    --ink-soft: #4b4e3f;
+    --accent: #b23a2a;
+    --accent-2: #4b5e3a;
+    --gold: #7a5e24;
+    --line: rgba(28,30,22,0.14);
+    --line-strong: rgba(28,30,22,0.28);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #171a13; --paper-raised: #1f2318; --ink: #ece9dd; --ink-soft: #b7b79e;
+      --accent: #e2694f; --accent-2: #8fae72; --gold: #d2aa5c;
+      --line: rgba(236,233,221,0.14); --line-strong: rgba(236,233,221,0.26);
+    }
+  }
+  :root[data-theme="light"] {
+    --paper: #eeefe7; --paper-raised: #f8f8f2; --ink: #1c1e16; --ink-soft: #4b4e3f;
+    --accent: #b23a2a; --accent-2: #4b5e3a; --gold: #7a5e24;
+    --line: rgba(28,30,22,0.14); --line-strong: rgba(28,30,22,0.28);
+  }
+  :root[data-theme="dark"] {
+    --paper: #171a13; --paper-raised: #1f2318; --ink: #ece9dd; --ink-soft: #b7b79e;
+    --accent: #e2694f; --accent-2: #8fae72; --gold: #d2aa5c;
+    --line: rgba(236,233,221,0.14); --line-strong: rgba(236,233,221,0.26);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  ::selection { background: var(--accent); color: var(--paper); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .wrap { max-width: 920px; margin: 0 auto; padding: 48px 24px 100px; }
+
+  /* --- kunye --- */
+  header.masthead { border-bottom: 3px solid var(--ink); padding-bottom: 20px; margin-bottom: 40px; }
+  .kicker {
+    font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 10px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  h1.wordmark {
+    font-family: "Instrument Serif", Georgia, serif; font-style: italic;
+    font-size: clamp(48px, 9vw, 84px); line-height: 0.95; margin: 0;
+    letter-spacing: -0.01em; text-wrap: balance;
+  }
+  .dek { max-width: 56ch; color: var(--ink-soft); font-size: 17px; margin: 16px 0 0; }
+  .runbar {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 2px 18px; margin-top: 26px;
+    font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums;
+  }
+  .runbar dt {
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-soft); margin-bottom: 4px;
+  }
+  .runbar dd { margin: 0; font-size: 15px; font-weight: 600; }
+
+  /* --- kayitlar: marka kitabindaki "live-card" --- */
+  .records { display: flex; flex-direction: column; gap: 20px; }
+  .rec {
+    background: var(--paper-raised); border: 1px solid var(--line);
+    border-radius: 4px; padding: 26px 28px; position: relative;
+  }
+  .rec::before {
+    content: ""; position: absolute; left: 0; top: 16px; bottom: 16px;
+    width: 3px; background: var(--accent);
+  }
+  .rec-top {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    font-family: "JetBrains Mono", monospace; font-size: 11.5px;
+    color: var(--ink-soft); margin-bottom: 14px;
+  }
+  .cat-icon { width: 20px; height: 20px; color: var(--accent); flex: none; }
+  .rec-cat { text-transform: uppercase; letter-spacing: 0.08em; }
+  .rec-title {
+    font-family: "Source Serif 4", Georgia, serif; font-weight: 600;
+    font-size: 25px; line-height: 1.28; margin: 0 0 12px; text-wrap: balance;
+  }
+  .rec-title a { color: var(--ink); text-decoration: none; border-bottom: 1.5px solid var(--accent); }
+  .rec-title a:hover { color: var(--accent); }
+  .rec-summary { color: var(--ink-soft); font-size: 15.5px; line-height: 1.65; margin: 0 0 18px; max-width: 62ch; }
+
+  .rec-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px 18px; flex-wrap: wrap;
+    border-top: 1px dashed var(--line-strong); padding-top: 12px;
+    font-family: "JetBrains Mono", monospace; font-size: 12px;
+  }
+  .rec-source { color: var(--gold); }
+  .rec-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  /* uzaklik: vurgu rengi baglanti/ikona ayrildigi icin ikincil vurgu kullanir */
+  .dist { display: flex; align-items: center; gap: 7px; color: var(--ink-soft); }
+  .meter { display: flex; gap: 3px; }
+  .tick { width: 12px; height: 3px; background: var(--line-strong); border-radius: 1px; }
+  .tick.on { background: var(--accent-2); }
+  .rec.far .tick.on { background: var(--gold); }
+  .dist-word { letter-spacing: 0.1em; text-transform: uppercase; font-size: 10.5px; }
+  .rec.far .dist-word { color: var(--gold); }
+
+  .vote {
+    font: inherit; font-size: 11px; letter-spacing: 0.06em;
+    background: none; border: 1px solid var(--line-strong); color: var(--ink-soft);
+    padding: 5px 10px; border-radius: 3px; cursor: pointer;
+    transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  }
+  .vote:hover { color: var(--ink); border-color: var(--ink-soft); }
+  .vote[aria-pressed="true"] { background: var(--accent-2); border-color: var(--accent-2); color: var(--paper-raised); }
+  .vote.no[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper-raised); }
+  .go { color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .go:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  footer.colophon {
+    margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font-family: "JetBrains Mono", monospace; font-size: 11px; line-height: 1.7;
+    color: var(--ink-soft);
+  }
+  footer.colophon p { margin: 0; max-width: 46ch; }
+
+  @media (max-width: 620px) {
+    .wrap { padding: 32px 18px 72px; }
+    .rec { padding: 22px 20px; }
+    .rec-foot { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rec { animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 55ms); }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  }
+</style>
+<script>var REPO_ISSUE_URL = "https://github.com/ekinszr/serendipity/issues/new";</script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <p class="kicker"><span>Serendipity &middot; Haftalık Keşif</span><span>Sayı 031</span></p>
+      <h1 class="wordmark">Keşif Fişi</h1>
+      <p class="dek">Seçkin kurumlardan, hakemli dergilerden ve fikir yazılarından &mdash;
+      kontrollü rastgelelikle seçilmiş, ilgili ama beklenmedik okumalar.</p>
+      <dl class="runbar">
+        <div><dt>Tarih</dt><dd>30 Kasım 2026</dd></div>
+        <div><dt>Kayıt</dt><dd>7</dd></div>
+        <div><dt>Alan</dt><dd>5</dd></div>
+        <div><dt>Uzak</dt><dd>2</dd></div>
+      </dl>
+    </header>
+    <div class="records">
+        <article class="rec" style="--i:0">
+          <div class="rec-top">
+            <svg class="cat-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 4v23M7 9h18"/><path d="M4.5 17a6 6 0 0 0 11 0L10 9z"/><path d="M16.5 17a6 6 0 0 0 11 0L22 9z"/><path d="M11 27h10"/></svg>
+            <span>Keşif No. 3001</span><span>&middot;</span>
+            <span class="rec-cat">Politika ve Ekonomi (Dusunce Kuruluslari)</span>
+          </div>
+          <h2 class="rec-title"><a href="https://www.pewresearch.org/short-reads/2026/11/20/how-the-2026-midterms-played-out-on-kalshi-and-polymarket/" target="_blank" rel="noopener">How the 2026 Midterms Played Out on Kalshi and Polymarket</a></h2>
+          <p class="rec-summary">Trading volume on this year’s elections reached $2.7 billion. That was far below the $8.5 billion on 2024 elections, and less than the roughly $3 billion already spent on 2028.</p>
+          <div class="rec-foot">
+            <span class="rec-source">Pew Research Center</span>
+            <div class="rec-tools">
+              <span class="dist" title="Bu alan 14 gündür gelmemişti">
+                <span class="meter" role="img" aria-label="Bu alan 14 gündür gelmemişti"><span class="tick on"></span><span class="tick on"></span><span class="tick"></span></span>
+                <span class="dist-word">orta</span>
+              </span>
+              <button class="vote" type="button" data-aid="cf96c35b33a443c7" data-vote="up"
+                data-baslik="How the 2026 Midterms Played Out on Kalshi and Polymarket" data-alan="Politika ve Ekonomi (Dusunce Kuruluslari)"
+                data-uzaklik="orta" aria-pressed="false">&#10022; vay</button>
+              <button class="vote no" type="button" data-aid="cf96c35b33a443c7" data-vote="down"
+                data-baslik="How the 2026 Midterms Played Out on Kalshi and Polymarket" data-alan="Politika ve Ekonomi (Dusunce Kuruluslari)"
+                data-uzaklik="orta" aria-pressed="false">&#10005; alakasız</button>
+              <a class="go" href="https://www.pewresearch.org/short-reads/2026/11/20/how-the-2026-midterms-played-out-on-kalshi-and-polymarket/" target="_blank" rel="noopener">Oku &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="rec" style="--i:1">
+          <div class="rec-top">
+            <svg class="cat-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 4v23M7 9h18"/><path d="M4.5 17a6 6 0 0 0 11 0L10 9z"/><path d="M16.5 17a6 6 0 0 0 11 0L22 9z"/><path d="M11 27h10"/></svg>
+            <span>Keşif No. 3002</span><span>&middot;</span>
+            <span class="rec-cat">Politika ve Ekonomi (Dusunce Kuruluslari)</span>
+          </div>
+          <h2 class="rec-title"><a href="https://www.rand.org/pubs/commentary/2026/11/a-chance-to-help-the-many-angelenos-living-out-of-vehicles.html" target="_blank" rel="noopener">A Chance to Help the Many Angelenos Living Out of Vehicles</a></h2>
+          <p class="rec-summary">Los Angeles should treat vehicle dwellers as a distinct population with a high capacity to exit homelessness. Reaching more of them earlier&amp;mdash;while their jobs, families, and cars still connect them to stability&amp;mdash;is one way the city can maximize the effectiveness of its homelessness funds.</p>
+          <div class="rec-foot">
+            <span class="rec-source">RAND Corporation</span>
+            <div class="rec-tools">
+              <span class="dist" title="Bu alan 14 gündür gelmemişti">
+                <span class="meter" role="img" aria-label="Bu alan 14 gündür gelmemişti"><span class="tick on"></span><span class="tick on"></span><span class="tick"></span></span>
+                <span class="dist-word">orta</span>
+              </span>
+              <button class="vote" type="button" data-aid="5c8e30879ec3e168" data-vote="up"
+                data-baslik="A Chance to Help the Many Angelenos Living Out of Vehicles" data-alan="Politika ve Ekonomi (Dusunce Kuruluslari)"
+                data-uzaklik="orta" aria-pressed="false">&#10022; vay</button>
+              <button class="vote no" type="button" data-aid="5c8e30879ec3e168" data-vote="down"
+                data-baslik="A Chance to Help the Many Angelenos Living Out of Vehicles" data-alan="Politika ve Ekonomi (Dusunce Kuruluslari)"
+                data-uzaklik="orta" aria-pressed="false">&#10005; alakasız</button>
+              <a class="go" href="https://www.rand.org/pubs/commentary/2026/11/a-chance-to-help-the-many-angelenos-living-out-of-vehicles.html" target="_blank" rel="noopener">Oku &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="rec" style="--i:2">
+          <div class="rec-top">
+            <svg class="cat-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 16 5l12 7"/><path d="M8.5 13v10M16 13v10M23.5 13v10"/><path d="M5 23h22M3.5 27h25"/></svg>
+            <span>Keşif No. 3003</span><span>&middot;</span>
+            <span class="rec-cat">Seckin Kurumlardan Yeni Calismalar</span>
+          </div>
+          <h2 class="rec-title"><a href="https://doi.org/10.12688/wellcomeopenres.28422.1" target="_blank" rel="noopener">The genome sequence of a false skin beetle, Diplocoelus fagi Guérin-Méneville, 1844 (Coleoptera: Biphyllidae)</a></h2>
+          <p class="rec-summary">We present a genome assembly from an individual Diplocoelus fagi (false skin beetle; Arthropoda; Insecta; Coleoptera; Biphyllidae). The assembly contains two haplotypes with total lengths of 1,695.92 megabases and 1,451.45 megabases. Most of the haplotype 1 assembly (62.03%) was scaffolded into 15 chromosomal pseudomolecules, including the X sex chromosome. Haplotype 2 was assembled to scaffold le</p>
+          <div class="rec-foot">
+            <span class="rec-source">Oxford</span>
+            <div class="rec-tools">
+              <span class="dist" title="Bu alan 7 gündür gelmemişti">
+                <span class="meter" role="img" aria-label="Bu alan 7 gündür gelmemişti"><span class="tick on"></span><span class="tick on"></span><span class="tick"></span></span>
+                <span class="dist-word">orta</span>
+              </span>
+              <button class="vote" type="button" data-aid="a3d2576087c4aaeb" data-vote="up"
+                data-baslik="The genome sequence of a false skin beetle, Diplocoelus fagi Guérin-Méneville, 1844 (Coleoptera: Biphyllidae)" data-alan="Seckin Kurumlardan Yeni Calismalar"
+                data-uzaklik="orta" aria-pressed="false">&#10022; vay</button>
+              <button class="vote no" type="button" data-aid="a3d2576087c4aaeb" data-vote="down"
+                data-baslik="The genome sequence of a false skin beetle, Diplocoelus fagi Guérin-Méneville, 1844 (Coleoptera: Biphyllidae)" data-alan="Seckin Kurumlardan Yeni Calismalar"
+                data-uzaklik="orta" aria-pressed="false">&#10005; alakasız</button>
+              <a class="go" href="https://doi.org/10.12688/wellcomeopenres.28422.1" target="_blank" rel="noopener">Oku &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="rec far" style="--i:3">
+          <div class="rec-top">
+            <svg class="cat-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="16" cy="6.5" r="2.6"/><circle cx="6.5" cy="23" r="2.6"/><circle cx="25.5" cy="23" r="2.6"/><path d="M14.2 8.8 8.3 20.7M17.8 8.8l5.9 11.9M9.1 23h13.8"/></svg>
+            <span>Keşif No. 3004</span><span>&middot;</span>
+            <span class="rec-cat">Teknoloji ve Toplum</span>
+          </div>
+          <h2 class="rec-title"><a href="https://news.mit.edu/2026/ai-helps-researchers-investigate-how-medical-studies-share-code-1119" target="_blank" rel="noopener">AI helps researchers investigate how thousands of medical studies share code</a></h2>
+          <p class="rec-summary">An MIT and Dana-Farber Institute-led team used large language models to examine nearly 4,000 studies and hundreds of code repositories, revealing gaps in the information needed to scrutinize and reuse published research.</p>
+          <div class="rec-foot">
+            <span class="rec-source">MIT News</span>
+            <div class="rec-tools">
+              <span class="dist" title="Bu alan 21 gündür gelmemişti">
+                <span class="meter" role="img" aria-label="Bu alan 21 gündür gelmemişti"><span class="tick on"></span><span class="tick on"></span><span class="tick on"></span></span>
+                <span class="dist-word">uzak</span>
+              </span>
+              <button class="vote" type="button" data-aid="c842cebd4bd1f2ab" data-vote="up"
+                data-baslik="AI helps researchers investigate how thousands of medical studies share code" data-alan="Teknoloji ve Toplum"
+                data-uzaklik="uzak" aria-pressed="false">&#10022; vay</button>
+              <button class="vote no" type="button" data-aid="c842cebd4bd1f2ab" data-vote="down"
+                data-baslik="AI helps researchers investigate how thousands of medical studies share code" data-alan="Teknoloji ve Toplum"
+                data-uzaklik="uzak" aria-pressed="false">&#10005; alakasız</button>
+              <a class="go" href="https://news.mit.edu/2026/ai-helps-researchers-investigate-how-medical-studies-share-code-1119" target="_blank" rel="noopener">Oku &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="rec far" style="--i:4">
+          <div class="rec-top">
+            <svg class="cat-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="16" cy="6.5" r="2.6"/><circle cx="6.5" cy="23" r="2.6"/><circle cx="25.5" cy="23" r="2.6"/><path d="M14.2 8.8 8.3 20.7M17.8 8.8l5.9 11.9M9.1 23h13.8"/></svg>
+            <span>Keşif No. 3005</span><span>&middot;</span>
+            <span class="rec-cat">Teknoloji ve Toplum</span>
+          </div>
+          <h2 class="rec-title"><a href="https://arstechnica.com/ai/2026/11/ai-can-do-the-calculations-physicists-are-figuring-out-what-comes-next/" target="_blank" rel="noopener">AI may soon change what it means to be a theoretical physicist</a></h2>
+          <p class="rec-summary">Frontier AI is already solving problems that once took top physicists a full day.</p>
+          <div class="rec-foot">
+            <span class="rec-source">Ars Technica (Bilim)</span>
+            <div class="rec-tools">
+              <span class="dist" title="Bu alan 21 gündür gelmemişti">
+                <span class="meter" role="img" aria-label="Bu alan 21 gündür gelmemişti"><span class="tick on"></span><span class="tick on"></span><span class="tick on"></span></span>
+                <span class="dist-word">uzak</span>
+              </span>
+              <button class="vote" type="button" data-aid="5f071a5fc3a63b13" data-vote="up"
+                data-baslik="AI may soon change what it means to be a theoretical physicist" data-alan="Teknoloji ve Toplum"
+                data-uzaklik="uzak" aria-pressed="false">&#10022; vay</button>
+              <button class="vote no" type="button" data-aid="5f071a5fc3a63b13" data-vote="down"
+                data-baslik="AI may soon change what it means to be a theoretical physicist" data-alan="Teknoloji ve Toplum"
+                data-uzaklik="uzak" aria-pressed="false">&#10005; alakasız</button>
+              <a class="go" href="https://arstechnica.com/ai/2026/11/ai-can-do-the-calculations-physicists-are-figuring-out-what-comes-next/" target="_blank" rel="noopener">Oku &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="rec" style="--i:5">
+          <div class="rec-top">
+            <svg class="cat-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4h13l5 5v19H7z"/><path d="M20 4v5h5"/><path d="m11.5 18.5 3 3 6.5-7"/></svg>
+            <span>Keşif No. 3006</span><span>&middot;</span>
+            <span class="rec-cat">Akademik Calismalar (Hakemli)</span>
+          </div>
+          <h2 class="rec-title"><a href="https://www.nature.com/articles/d41586-026-03904-4" target="_blank" rel="noopener">Daily briefing: Rumours fly that AI has cracked Internet encryption</a></h2>
+          <p class="rec-summary">Nature, Published online: 27 November 2026; doi:10.1038/d41586-026-03904-4 AI-generated algorithms could be about to break public-key cryptography. Plus, chromosome ‘glue’ could stabilize older eggs and tiny wires made of a quantum material.</p>
+          <div class="rec-foot">
+            <span class="rec-source">Nature (arastirma makaleleri)</span>
+            <div class="rec-tools">
+              <span class="dist" title="Bu alan 7 gündür gelmemişti">
+                <span class="meter" role="img" aria-label="Bu alan 7 gündür gelmemişti"><span class="tick on"></span><span class="tick on"></span><span class="tick"></span></span>
+                <span class="dist-word">orta</span>
+              </span>
+              <button class="vote" type="button" data-aid="652ec9bf42984e76" data-vote="up"
+                data-baslik="Daily briefing: Rumours fly that AI has cracked Internet encryption" data-alan="Akademik Calismalar (Hakemli)"
+                data-uzaklik="orta" aria-pressed="false">&#10022; vay</button>
+              <button class="vote no" type="button" data-aid="652ec9bf42984e76" data-vote="down"
+                data-baslik="Daily briefing: Rumours fly that AI has cracked Internet encryption" data-alan="Akademik Calismalar (Hakemli)"
+                data-uzaklik="orta" aria-pressed="false">&#10005; alakasız</button>
+              <a class="go" href="https://www.nature.com/articles/d41586-026-03904-4" target="_blank" rel="noopener">Oku &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="rec" style="--i:6">
+          <div class="rec-top">
+            <svg class="cat-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 6c-8 0-15.5 6-18 20 6-2 10.5-6.5 12.5-11"/><path d="M8 26 22 8"/><path d="M12.5 21.5 16 18"/><path d="M16.5 17 19.5 14"/></svg>
+            <span>Keşif No. 3007</span><span>&middot;</span>
+            <span class="rec-cat">Tasarim ve Yaratici Dusunce</span>
+          </div>
+          <h2 class="rec-title"><a href="https://www.themarginalian.org/2026/11/21/nathaniel-hawthorne-classification/" target="_blank" rel="noopener">The Only Three Distinctions Between People</a></h2>
+          <p class="rec-summary">It may be that consciousness evolved to sieve the relevant from the incomprehensible allness of all there is, to parse the world into concepts and find an organizing principle for the chaos of them. Our cognitive inheritance is a restless yearning to fathom how things cohere and where they belong, a yearning we have given shape to in laws and labels, weights and balances, hierarchies and categorie</p>
+          <div class="rec-foot">
+            <span class="rec-source">The Marginalian</span>
+            <div class="rec-tools">
+              <span class="dist" title="Bu alan 14 gündür gelmemişti">
+                <span class="meter" role="img" aria-label="Bu alan 14 gündür gelmemişti"><span class="tick on"></span><span class="tick on"></span><span class="tick"></span></span>
+                <span class="dist-word">orta</span>
+              </span>
+              <button class="vote" type="button" data-aid="5c43e0828fdee226" data-vote="up"
+                data-baslik="The Only Three Distinctions Between People" data-alan="Tasarim ve Yaratici Dusunce"
+                data-uzaklik="orta" aria-pressed="false">&#10022; vay</button>
+              <button class="vote no" type="button" data-aid="5c43e0828fdee226" data-vote="down"
+                data-baslik="The Only Three Distinctions Between People" data-alan="Tasarim ve Yaratici Dusunce"
+                data-uzaklik="orta" aria-pressed="false">&#10005; alakasız</button>
+              <a class="go" href="https://www.themarginalian.org/2026/11/21/nathaniel-hawthorne-classification/" target="_blank" rel="noopener">Oku &rarr;</a>
+            </div>
+          </div>
+        </article>
+    </div>
+    <footer class="colophon">
+      <p>Görülmemiş kaynaklar arasından ağırlıklı-rastgele seçildi. Çentikler uzaklığı
+      gösterir: o keşif alanı ne kadar zamandır fişe girmemiş.</p>
+      <p><span id="tally">Henüz not düşülmedi</span>
+      <a id="gonder" hidden href="#" rel="noopener"
+         title="Oyların önceden doldurulmuş bir GitHub issue'suna gider; motor onu okur">
+         &nbsp;·&nbsp;Oyları gönder &rarr;</a></p>
+    </footer>
+  </div>
+<script>
+  // Geri bildirim once tarayicida tutulur, sonra TEK TIKLA GitHub issue'suna
+  // gonderilir; haftalik kosu issue'yu okuyup state.json'a isler ve kapatir.
+  // Oylar kayit numarasina degil MAKALE KIMLIGINE (aid) baglanir -- numara her
+  // kosuda degisir, kimlik degismez.
+  (function () {
+    var KEY = "serendipity-oy";
+    var store = {};
+    try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { store = {}; }
+
+    function govde() {
+      var kayitlar = Object.keys(store).map(function (aid) {
+        var o = store[aid];
+        return { aid: aid, oy: o.v, baslik: o.t, alan: o.c, uzaklik: o.d };
+      });
+      return "Bu fisin oylari. Asagidaki blok otomatik okunur, elle duzenleme.\n\n"
+        + "```json\n" + JSON.stringify({ oylar: kayitlar }, null, 2) + "\n```\n";
+    }
+
+    function paint() {
+      document.querySelectorAll(".vote").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(
+          store[b.dataset.aid] && store[b.dataset.aid].v === b.dataset.vote));
+      });
+      var n = Object.keys(store).length;
+      var tally = document.getElementById("tally");
+      var gonder = document.getElementById("gonder");
+      if (tally) tally.textContent = n
+        ? n + " kayda not düşüldü"
+        : "Henüz not düşülmedi";
+      if (gonder) {
+        gonder.hidden = !n;
+        gonder.href = REPO_ISSUE_URL
+          + "?labels=oy&title=" + encodeURIComponent("Keşif Fişi oyları")
+          + "&body=" + encodeURIComponent(govde());
+      }
+    }
+
+    document.querySelectorAll(".vote").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var aid = b.dataset.aid;
+        if (store[aid] && store[aid].v === b.dataset.vote) {
+          delete store[aid];
+        } else {
+          store[aid] = { v: b.dataset.vote, t: b.dataset.baslik,
+                         c: b.dataset.alan, d: b.dataset.uzaklik };
+        }
+        try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
+        paint();
+      });
+    });
+    paint();
+  })();
+</script>
+</body>
+</html>
